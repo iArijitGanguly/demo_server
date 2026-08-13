@@ -1,14 +1,13 @@
-import "dotenv/config";
 import { PrismaClient } from "../../generated/prisma/client.js";
 import { PrismaMariaDb } from "@prisma/adapter-mariadb";
-
+import { DB_CONFIG } from "./server.config.js";
 
 const adapter = new PrismaMariaDb({
-  host: process.env.DB_HOST!,
-  port: Number(process.env.DB_PORT),
-  user: process.env.DB_USER!,
-  database: process.env.DB_NAME!,
-  password: process.env.DB_PASSWORD!,
+  host: DB_CONFIG.host,
+  port: DB_CONFIG.port,
+  user: DB_CONFIG.user,
+  database: DB_CONFIG.database,
+  password: DB_CONFIG.password,
   allowPublicKeyRetrieval: true,
 });
 
@@ -17,11 +16,12 @@ export const prisma = new PrismaClient({
 });
 
 export async function connectToDatabase() {
-    try {
-        await prisma.$connect();
-        console.log('[Database]: Connected Successfully');
-    } catch (error) {
-        console.error('[Database]: Failed to connect', error);
-        process.exit(1);
-    }
+  try {
+    await prisma.$connect();
+
+    console.log("[Database]: Connected Successfully");
+  } catch (error) {
+    console.error("[Database]: Failed to connect", error);
+    process.exit(1);
+  }
 }

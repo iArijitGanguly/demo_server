@@ -1,3 +1,11 @@
-import 'dotenv/config';
+import "dotenv/config";
 
-export const PORT = process.env.PORT;
+export const PORT = Number(process.env.PORT);
+
+export const DB_CONFIG = {
+  host: process.env.DB_HOST!,
+  port: Number(process.env.DB_PORT),
+  user: process.env.DB_USER!,
+  password: process.env.DB_PASSWORD!,
+  database: process.env.DB_NAME!,
+};

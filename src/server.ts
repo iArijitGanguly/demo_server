@@ -1,12 +1,13 @@
 import { app } from "./app.js";
-import { PORT } from "./configs/server.config.js";
 import { connectToDatabase } from "./configs/db.config.js";
+import { PORT } from "./configs/server.config.js";
 
 async function startServer() {
-    await connectToDatabase();
-    app.listen(PORT, () => {
-        console.log(`[server]: started at PORT: ${PORT}`);
-    });
+  await connectToDatabase();
+
+  app.listen(PORT, () => {
+    console.log(`[Server]: Running on PORT ${PORT}`);
+  });
 }
 
 startServer();

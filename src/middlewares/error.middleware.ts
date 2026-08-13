@@ -1,11 +1,19 @@
 import { Request, Response, NextFunction } from "express";
-import { AppError } from "../utils/errors/app.error.js";
+import { NotfoundError } from "../utils/errors/app.error.js";
 
-export function appErrorHandler(err: AppError, _req: Request, res: Response, _next: NextFunction) {
-    res.status(err.statusCode||500).json({
-        success: false,
-        message: err.message,
-        data: {},
-        error: err
-    });
+export function appErrorHandler(
+  req: Request,
+  res: Response,
+  _next: NextFunction
+) {
+  const error = new NotfoundError(
+    `Path not found: ${req.originalUrl}`
+  );
+
+  res.status(error.statusCode).json({
+    success: false,
+    message: error.message,
+    data: {},
+    error: error,
+  });
 }
