@@ -2,8 +2,8 @@ import { CreateUserDto } from "../dtos/user.dto.js";
 import { findAll, findById, create } from "../repositories/user.repository.js";
 import { NotfoundError } from "../utils/errors/app.error.js";
 
-export async function findAllUsers() {
-    const users = await findAll();
+export async function findAllUsers(email?: string) {
+    const users = await findAll(email);
     return users;
 }
 

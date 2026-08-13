@@ -5,7 +5,7 @@ const adapter = new PrismaMariaDb({
     host: 'localhost',
     user: 'root',
     database: 'demo_db',
-    password: '1748arijiT#'
+    password: 'Suvajit@123'
 });
 
 export const prisma = new PrismaClient({
