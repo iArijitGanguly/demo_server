@@ -15,8 +15,6 @@ app.get('/health', (_req, res) => {
 });
 
 app.use('/api/users', userRouter);
-
-// 404 Not Found Handler - catch all undefined routes
 app.use((_req: Request, _res: Response, next: NextFunction) => {
     next(new NotfoundError('Route not found'));
 });

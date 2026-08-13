@@ -7,6 +7,8 @@ import {validateRequestParams,validateRequestQuery} from "../middlewares/validat
 
 export const userRouter = Router();
 
+
+
 userRouter.get('/search', getUsersWithQueryController);
 
 userRouter.get('/', getAllUsersController);
