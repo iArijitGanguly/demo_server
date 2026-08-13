@@ -6,6 +6,16 @@ export async function findAll() {
     return users;
 }
 
+export async function findByEmail(email: string) {
+    const user = await prisma.user.findUnique({
+        where: {
+            email
+        }
+    });
+
+    return user;
+}
+
 export async function findById(id: number) {
     const user = await prisma.user.findUnique({
         where: {
