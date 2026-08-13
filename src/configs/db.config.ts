@@ -2,10 +2,10 @@ import { PrismaClient } from "../../generated/prisma/client.js";
 import { PrismaMariaDb } from "@prisma/adapter-mariadb";
 
 const adapter = new PrismaMariaDb({
-    host: 'localhost',
-    user: 'root',
-    database: 'demo_db',
-    password: 'DB_PASSWORD',
+    host: process.env.DB_HOST || 'localhost',
+    user: process.env.DB_USER || 'root',
+    database: process.env.DB_NAME || 'demo_db',
+    password: process.env.DB_PASSWORD || ''
 });
 
 export const prisma = new PrismaClient({
