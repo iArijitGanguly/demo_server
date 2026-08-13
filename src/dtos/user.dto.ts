@@ -5,4 +5,12 @@ export const createUserSchema = z.object({
     email: z.email()
 });
 
+export const getUserByIdParamsSchema = z.object({
+  id: z.coerce.number().int().positive()
+});
+
+export const getUsersQuerySchema = z.object({
+  email: z.email().optional()
+});
+
 export type CreateUserDto = z.infer<typeof createUserSchema>;
