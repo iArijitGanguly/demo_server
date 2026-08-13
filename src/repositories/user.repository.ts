@@ -3,7 +3,7 @@ import { CreateUserDto } from "../dtos/user.dto.js";
 
 export async function findAll(email?: string) {
     if (email) {
-        const users = await prisma.user.findMany({
+        const users = await prisma.user.findUnique({
             where: {
                 email: email,
             },
