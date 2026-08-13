@@ -14,7 +14,7 @@ app.get('/health', (_req, res) => {
 });
 
 app.use('/api/users', userRouter);
-
+console.log("USER ROUTER REGISTERING...");
 app.use(appErrorHandler);
 
 export { app };
