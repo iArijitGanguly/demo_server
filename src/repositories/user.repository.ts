@@ -1,23 +1,21 @@
 import { prisma } from "../configs/db.config.js";
 import { CreateUserDto } from "../dtos/user.dto.js";
 
-export async function findAll(email?: string) {
-  console.log("EMAIL FROM QUERY:", email);
-
-  if (email) {
-    const users = await prisma.user.findMany({
-      where: {
-        email: email,
-      },
-    });
+export async function findAll() {
+    const users = await prisma.user.findMany();
 
     return users;
-  }
-
-  const users = await prisma.user.findMany();
-
-  return users;
 }
+
+export async function findByEmail(email: string) {
+    const user = await prisma.user.findUnique({
+        where: {
+            email
+        }
+    });
+
+    return user;
+  }
 
 export async function findById(id: number) {
     const user = await prisma.user.findUnique({
