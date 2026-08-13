@@ -1,17 +1,23 @@
 import { findAllUsers, findUserById, createUser } from "../services/user.services.js";
 import { Request, Response, NextFunction } from "express";
+export async function getAllUsersController(
+  req: Request,
+  res: Response,
+  next: NextFunction
+) {
+  try {
+    const email = req.query.email as string | undefined;
 
-export async function getAllUsersController(_req: Request, res: Response, next: NextFunction) {
-    try {
-        const response = await findAllUsers();
-        res.json({
-            message: 'OK',
-            status: 200,
-            data: response
-        });
-    } catch (error) {
-        next(error)
-    }
+    const response = await findAllUsers(email);
+
+    res.json({
+      message: "OK",
+      status: 200,
+      data: response
+    });
+  } catch (error) {
+    next(error);
+  }
 }
 
 export async function getUserByIdController(req: Request, res: Response, next: NextFunction) {
